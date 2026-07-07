@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Зелия — лекарственные травы с горных лугов</title>
+  <meta name="description" content="Собираем и сушим травы вручную. Чаи, сборы, настойки и масла из Карпат и Алтая.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="leaf-field" id="leafField" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <a href="#catalog" class="logo">
+      <span class="logo-mark">◈</span>
+      <span class="logo-text">Зелия</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#catalog">Каталог</a>
+      <a href="#story">О сборе</a>
+      <a href="#ritual">Как заваривать</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-toggle" id="searchToggle" aria-label="Поиск">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+      </button>
+      <button class="cart-btn" id="cartBtn" aria-label="Корзина">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L5 3H2"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="search-panel" id="searchPanel" hidden>
+    <input type="search" id="searchInput" placeholder="Мята, зверобой, сбор для сна…" autocomplete="off">
+    <button class="search-close" id="searchClose" aria-label="Закрыть">×</button>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-tag reveal">Карпаты · Алтай · 2026</p>
+        <h1 class="hero-title reveal">
+          <span>Травы,</span>
+          <span class="hero-title-accent">которые</span>
+          <span>помнят солнце</span>
+        </h1>
+        <p class="hero-lead reveal">
+          Мы не покупаем сырьё на оптовках. Каждый пакет — ручной сбор на рассвете,
+          сушка в тени и упаковка в течение суток после срезки.
+        </p>
+        <div class="hero-cta reveal">
+          <a href="#catalog" class="btn btn-primary">Смотреть каталог</a>
+          <a href="#story" class="btn btn-ghost">Наша история</a>
+        </div>
+        <dl class="hero-stats reveal">
+          <div><dt>47</dt><dd>видов трав</dd></div>
+          <div><dt>12</dt><dd>лет на рынке</dd></div>
+          <div><dt>0</dt><dd>ароматизаторов</dd></div>
+        </dl>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="img-placeholder img-placeholder--hero" role="img" aria-label="Фото сбора «Тишина»"></div>
+      </div>
+    </section>
+
+    <section class="season" id="season">
+      <div class="season-inner reveal">
+        <span class="season-badge">Сезон июля</span>
+        <h2>Цветёт зверобой и душица</h2>
+        <p>Свежая партия «Солнечного зверобоя» — только до 20 июля. Собран на склонах Чивчика, сушка 48 часов.</p>
+        <button class="btn btn-small" data-scroll="catalog" data-filter="цветение">Найти в каталоге</button>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="section-head reveal">
+        <span class="section-num">01</span>
+        <div>
+          <h2>Каталог</h2>
+          <p>Выберите категорию или ищите по названию</p>
+        </div>
+      </div>
+
+      <div class="filters reveal" id="filters">
+        <button class="filter-chip active" data-filter="all">Все</button>
+        <button class="filter-chip" data-filter="чаи">Чаи</button>
+        <button class="filter-chip" data-filter="сборы">Сборы</button>
+        <button class="filter-chip" data-filter="настойки">Настойки</button>
+        <button class="filter-chip" data-filter="масла">Масла</button>
+        <button class="filter-chip" data-filter="цветение">В сезоне</button>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-grid">
+        <div class="story-text reveal">
+          <span class="section-num">02</span>
+          <h2>О сборе</h2>
+          <p class="story-quote">«Трава лечит только тогда, когда знаешь, где она росла и кто её резал.»</p>
+          <p>Зелия началась с одной женщины и корзины на лугу под Ужгородом. Сейчас у нас пять сборщиков, но принцип тот же: не больше трети стебля, только сухая погода, никаких комбайнов.</p>
+          <p>Каждая партия проходит микроскопический контроль на посторонние примеси. Мы не сертифицируем «органику» ради бейджа — мы просто не используем то, от чего трава перестаёт быть травой.</p>
+          <ul class="story-list">
+            <li><strong>Сбор</strong> — май–август, рассвет 4:00–7:00</li>
+            <li><strong>Сушка</strong> — естественная, в проветриваемых сараях</li>
+            <li><strong>Хранение</strong> — стекло, тёмное место, до 18 месяцев</li>
+          </ul>
+        </div>
+        <div class="story-visual reveal">
+          <div class="story-card story-card--1">
+            <div class="img-placeholder img-placeholder--story" role="img" aria-label="Фото утреннего луга"></div>
+            <span>04:17</span>
+            <p>Утренний туман на лугу</p>
+          </div>
+          <div class="story-card story-card--2">
+            <div class="img-placeholder img-placeholder--story" role="img" aria-label="Фото сушильной камеры"></div>
+            <span>36°C</span>
+            <p>Температура сушильной камеры никогда не выше</p>
+          </div>
+          <div class="story-card story-card--3">
+            <div class="img-placeholder img-placeholder--story" role="img" aria-label="Фото цельных листьев"></div>
+            <span>100%</span>
+            <p>Цельные листья, не пыль</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ritual" id="ritual">
+      <div class="section-head reveal">
+        <span class="section-num">03</span>
+        <div>
+          <h2>Как заваривать</h2>
+          <p>Три шага — и вкус раскрывается полностью</p>
+        </div>
+      </div>
+      <ol class="ritual-steps">
+        <li class="reveal">
+          <span class="step-num">Ⅰ</span>
+          <h3>Прогрейте чашку</h3>
+          <p>Ополосните керамику кипятком. Холодная посуда «убивает» аромат за секунду.</p>
+        </li>
+        <li class="reveal">
+          <span class="step-num">Ⅱ</span>
+          <h3>1 ч.л. на 200 мл</h3>
+          <p>Залейте водой 85–90°C, не крутым кипятком. Настаивайте под крышкой.</p>
+        </li>
+        <li class="reveal">
+          <span class="step-num">Ⅲ</span>
+          <h3>Время — по траве</h3>
+          <p>Мята — 5 мин, зверобой — 15, корни (валериана) — до 40 минут на водяной бане.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="voices">
+      <div class="voices-track" id="voicesTrack">
+        <blockquote class="voice-card">
+          <p>«Наконец-то зверобой, который пахнет зверобоем, а не картоном. Заказываю третий раз.»</p>
+          <cite>— Марина, Киев</cite>
+        </blockquote>
+        <blockquote class="voice-card">
+          <p>«Сбор „Тишина" помогает уснуть без таблеток. Муж сначала скептик, теперь сам просит заварить.»</p>
+          <cite>— Олег, Львов</cite>
+        </blockquote>
+        <blockquote class="voice-card">
+          <p>«Доставка в Берлин за 6 дней, упаковка целая. Масло чайного дерева — лучшее из того, что пробовала.»</p>
+          <cite>— Анна, Берлин</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <span class="section-num">04</span>
+          <h2>Связаться</h2>
+          <p>Отвечаем в течение дня. Для оптовых заказов от 5 кг — отдельный прайс.</p>
+          <address>
+            <p><strong>Мастерская</strong><br>ул. Лесная, 14, Ужгород</p>
+            <p><strong>Телефон</strong><br><a href="tel:+380501234567">+38 050 123 45 67</a></p>
+            <p><strong>Почта</strong><br><a href="mailto:hello@zeliya.tr">hello@zeliya.tr</a></p>
+          </address>
+          <p class="contact-hours">Пн–Сб 9:00–18:00 · Вс — выходной</p>
+        </div>
+        <form class="contact-form reveal" id="contactForm">
+          <label>
+            <span>Имя</span>
+            <input type="text" name="name" required placeholder="Как к вам обращаться">
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" required placeholder="you@email.com">
+          </label>
+          <label>
+            <span>Сообщение</span>
+            <textarea name="message" rows="4" required placeholder="Вопрос о траве, доставке, опте…"></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Отправить</button>
+          <p class="form-note" id="formNote" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">◈</span> Зелия
+        <p>Лекарственные травы · с 2014</p>
+      </div>
+      <p class="footer-disclaimer">
+        Информация на сайте не является медицинской рекомендацией.
+        Перед применением проконсультируйтесь с врачом.
+      </p>
+      <p class="footer-copy">© 2026 Зелия. Сделано с заботой о луге.</p>
+    </div>
+  </footer>
+
+  <!-- Product modal -->
+  <dialog class="modal" id="productModal">
+    <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+    <div class="modal-body" id="modalBody"></div>
+  </dialog>
+
+  <!-- Cart drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Корзина</h2>
+      <button class="cart-close" id="cartClose" aria-label="Закрыть">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Итого</span>
+        <strong id="cartTotal">0 ₴</strong>
+      </div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Оформить заказ</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
